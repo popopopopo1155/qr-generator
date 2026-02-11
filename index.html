@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRコード作成 | 無料QRコードジェネレーター - カスタムデザイン・ロゴ対応</title>
+  <meta name="description" content="QRコードを無料で作成。URL・テキスト・Wi-Fi・連絡先など多種類対応。ドットスタイル変更、ロゴ埋め込み、グラデーション、PNG/SVGダウンロード。完全無料・登録不要。">
+  <meta name="keywords" content="QRコード作成,QRコード生成,QRコードジェネレーター,無料,WiFi QRコード,カスタム,ロゴ,デザイン,PNG,SVG">
+  <meta property="og:title" content="QRコード作成 | 無料QRコードジェネレーター - カスタムデザイン・ロゴ対応">
+  <meta property="og:description" content="カスタムデザイン対応の無料QRコード作成ツール。ロゴ埋め込み、ドットスタイル変更、グラデーション対応。PNG・SVG・JPEG・WebP形式でダウンロード。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="google-site-verification" content="BePHaNpp5W4vQornvwCrUUukOV8A3mk68vxqrwrIemo" />
+  <link rel="canonical" href="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --surface-2: #24243a;
+      --surface-3: #1e1e30;
+      --border: #2e2e48;
+      --text: #e8e8f0;
+      --text-muted: #8888a8;
+      --text-dim: #55556e;
+      --accent-1: #6c5ce7;
+      --accent-2: #00cec9;
+      --accent-3: #fd79a8;
+      --accent-4: #fdcb6e;
+      --accent-5: #55efc4;
+      --danger: #ff6b6b;
+      --warning: #ffa502;
+      --success: #2ed573;
+      --gradient-1: linear-gradient(135deg, #6c5ce7, #a855f7);
+      --gradient-2: linear-gradient(135deg, #00cec9, #55efc4);
+      --gradient-3: linear-gradient(135deg, #fd79a8, #e84393);
+      --gradient-4: linear-gradient(135deg, #fdcb6e, #f39c12);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f0f0f5;
+      --surface: #ffffff;
+      --surface-2: #e8e8f0;
+      --surface-3: #f5f5fa;
+      --border: #d0d0e0;
+      --text: #1a1a2e;
+      --text-muted: #6e6e8a;
+      --text-dim: #9898b0;
+      --accent-1: #5b4cdb;
+      --accent-2: #00b8b3;
+      --accent-3: #e84393;
+      --accent-4: #e6a817;
+      --danger: #e04040;
+      --warning: #d48f00;
+      --success: #20a85c;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .bg-glow {
+      position: fixed; inset: 0;
+      pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .bg-glow::before, .bg-glow::after {
+      content: ''; position: absolute; border-radius: 50%;
+      filter: blur(120px); opacity: 0.10;
+    }
+    .bg-glow::before {
+      width: 600px; height: 600px; background: var(--accent-1);
+      top: -200px; right: -100px;
+    }
+    .bg-glow::after {
+      width: 500px; height: 500px; background: var(--accent-2);
+      bottom: -150px; left: -100px;
+    }
+    html[data-theme="light"] .bg-glow::before,
+    html[data-theme="light"] .bg-glow::after { opacity: 0.06; }
+
+    .container {
+      position: relative; z-index: 1;
+      max-width: 960px; margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* Header */
+    header {
+      text-align: center; margin-bottom: 32px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .header-top {
+      display: flex; justify-content: flex-end; width: 100%;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #6c5ce7, #00cec9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 6px; letter-spacing: -0.02em;
+    }
+    header .subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text-muted); width: 40px; height: 40px;
+      border-radius: 12px; cursor: pointer; font-size: 1.15rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--border); color: var(--text); }
+
+    /* Panel */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      transition: background 0.3s;
+    }
+    .panel-title {
+      font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    /* Button */
+    .btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 6px 14px;
+      border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .btn:hover { background: var(--border); color: var(--text); }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: var(--gradient-1); color: #fff;
+      border-color: transparent;
+    }
+    .btn-primary:hover { opacity: 0.9; color: #fff; }
+    .btn-small { padding: 4px 10px; font-size: 0.72rem; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Type Tabs */
+    .type-tabs {
+      display: flex; gap: 8px; margin-bottom: 20px;
+      overflow-x: auto; padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .type-tabs::-webkit-scrollbar { height: 4px; }
+    .type-tabs::-webkit-scrollbar-track { background: transparent; }
+    .type-tabs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .type-tab {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 8px 16px;
+      border-radius: var(--radius-sm); font-size: 0.8rem;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
+      display: flex; align-items: center; gap: 6px;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .type-tab.active {
+      background: var(--gradient-1); color: #fff;
+      border-color: transparent;
+    }
+    .type-tab:hover:not(.active) {
+      background: var(--surface-2); color: var(--text);
+    }
+    .type-tab-icon { font-size: 1rem; }
+
+    /* Input Section */
+    .input-section { margin-bottom: 20px; }
+    .input-group { display: none; }
+    .input-group.active { display: block; }
+    .input-section label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .input-section input[type="text"],
+    .input-section input[type="url"],
+    .input-section input[type="email"],
+    .input-section input[type="tel"],
+    .input-section select,
+    .input-section textarea {
+      width: 100%; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 14px; color: var(--text);
+      font-size: 0.95rem; font-family: inherit;
+      outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+      margin-bottom: 12px;
+    }
+    .input-section input:focus,
+    .input-section select:focus,
+    .input-section textarea:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
+    }
+    .input-section input::placeholder,
+    .input-section textarea::placeholder { color: var(--text-muted); opacity: 0.5; }
+    .input-section textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+    .input-section select { cursor: pointer; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checkbox-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; color: var(--text-muted); cursor: pointer;
+      margin-bottom: 12px; text-transform: none; letter-spacing: 0;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 16px; height: 16px; accent-color: var(--accent-1);
+      cursor: pointer; margin: 0;
+    }
+    .data-info {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 4px; padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .data-size { font-size: 0.78rem; font-weight: 600; color: var(--accent-2); }
+    .data-hint { font-size: 0.72rem; color: var(--text-dim); }
+    .data-size.warn { color: var(--warning); }
+    .data-size.over { color: var(--danger); }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Preview Panel */
+    .qr-preview-wrap { text-align: center; }
+    .qr-preview-container {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 280px; padding: 24px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px; position: relative;
+      background-image: repeating-conic-gradient(var(--surface-2) 0% 25%, transparent 0% 50%);
+      background-size: 16px 16px;
+    }
+    .qr-preview-container canvas,
+    .qr-preview-container svg { max-width: 100%; height: auto; }
+    .qr-placeholder {
+      color: var(--text-dim); font-size: 0.85rem;
+      text-align: center; padding: 20px;
+    }
+
+    /* Label Input */
+    .label-input-group { margin-bottom: 16px; }
+    .label-input-group label { margin-bottom: 4px; }
+    .label-input-group input {
+      width: 100%; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 12px; color: var(--text);
+      font-size: 0.85rem; font-family: inherit;
+      outline: none; transition: border-color 0.3s;
+    }
+    .label-input-group input:focus { border-color: var(--accent-1); }
+    .label-input-group input::placeholder { color: var(--text-muted); opacity: 0.5; }
+
+    /* Download Actions */
+    .download-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .size-control {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .size-control label {
+      font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .size-control select {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 8px; color: var(--text);
+      font-size: 0.78rem; font-family: inherit; cursor: pointer;
+      outline: none;
+    }
+    .download-btns { display: flex; gap: 8px; }
+
+    /* Customize Panel */
+    .customize-panel { display: flex; flex-direction: column; gap: 12px; }
+    .option-group {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: background 0.3s;
+    }
+    .option-header {
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; user-select: none;
+      padding: 14px 18px;
+    }
+    .option-header .panel-title { margin-bottom: 0; }
+    .option-toggle {
+      font-size: 0.7rem; color: var(--text-dim);
+      transition: transform 0.3s;
+    }
+    .option-toggle.open { transform: rotate(90deg); }
+    .option-body {
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease, opacity 0.25s;
+      padding: 0 18px 18px;
+    }
+    .option-body.collapsed {
+      max-height: 0; opacity: 0;
+      padding-top: 0; padding-bottom: 0;
+    }
+
+    /* Style Grid */
+    .style-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 8px;
+    }
+    .style-btn {
+      aspect-ratio: 1; background: var(--surface-2);
+      border: 2px solid var(--border); border-radius: var(--radius-sm);
+      cursor: pointer; padding: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 2px;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .style-btn:hover { border-color: var(--text-dim); }
+    .style-btn.active {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.3);
+    }
+    .style-btn svg { width: 28px; height: 28px; }
+    .style-btn-label {
+      font-size: 0.6rem; color: var(--text-muted);
+      font-weight: 600; text-align: center;
+      line-height: 1.1;
+    }
+    .option-label {
+      display: block; font-size: 0.72rem; font-weight: 600;
+      color: var(--text-dim); margin-bottom: 6px; margin-top: 10px;
+    }
+
+    /* Color Controls */
+    .color-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
+    }
+    .color-row label {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--text-muted); white-space: nowrap; flex-shrink: 0;
+    }
+    .color-picker-group {
+      display: flex; align-items: center; gap: 8px;
+    }
+    input[type="color"] {
+      width: 36px; height: 36px; border: 2px solid var(--border);
+      border-radius: 8px; cursor: pointer; padding: 2px;
+      background: var(--surface-2); flex-shrink: 0;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+    input[type="color"]::-webkit-color-swatch { border-radius: 4px; border: none; }
+    .hex-input {
+      width: 80px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; color: var(--text); font-family: monospace;
+      font-size: 0.8rem; outline: none; transition: border-color 0.3s;
+    }
+    .hex-input:focus { border-color: var(--accent-1); }
+
+    .gradient-options { margin-top: 8px; }
+    .gradient-options.hidden { display: none; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent-1);
+      cursor: pointer; margin-top: 4px;
+    }
+
+    /* Logo Upload */
+    .logo-upload-area {
+      border: 2px dashed var(--border); border-radius: var(--radius-sm);
+      padding: 20px; text-align: center;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .logo-upload-area.dragover {
+      border-color: var(--accent-1);
+      background: rgba(108, 92, 231, 0.08);
+    }
+    .upload-hint {
+      display: block; font-size: 0.72rem; color: var(--text-dim);
+      margin-top: 8px;
+    }
+    .logo-preview {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 12px; padding: 10px;
+      background: var(--surface-2); border-radius: 8px;
+    }
+    .logo-preview.hidden { display: none; }
+    .logo-preview img {
+      width: 48px; height: 48px; object-fit: contain;
+      border-radius: 6px;
+    }
+    .logo-size-control { margin-top: 12px; }
+    .logo-size-control.hidden { display: none; }
+    .logo-size-control label {
+      font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+    }
+    .logo-note {
+      margin-top: 10px; font-size: 0.72rem;
+      color: var(--warning); line-height: 1.4;
+    }
+    .logo-note.hidden { display: none; }
+
+    /* EC Level Buttons */
+    .ec-buttons {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 6px; margin-bottom: 8px;
+    }
+    .ec-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 4px; text-align: center;
+      color: var(--text-muted); font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .ec-btn:hover { border-color: var(--text-dim); color: var(--text); }
+    .ec-btn.active {
+      background: var(--accent-1); color: #fff;
+      border-color: transparent;
+    }
+    .option-hint {
+      font-size: 0.7rem; color: var(--text-dim); line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    /* History */
+    .history-section { margin-top: 20px; }
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
+    .history-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+    }
+    .history-item:hover { background: var(--surface-3); }
+    .history-type {
+      font-size: 0.7rem; font-weight: 700; color: var(--accent-1);
+      background: rgba(108, 92, 231, 0.12);
+      padding: 2px 8px; border-radius: 4px;
+      text-transform: uppercase; flex-shrink: 0;
+    }
+    .history-preview {
+      flex: 1; font-size: 0.8rem; color: var(--text-muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      min-width: 0;
+    }
+    .history-date {
+      font-size: 0.68rem; color: var(--text-dim);
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .history-empty {
+      text-align: center; color: var(--text-dim);
+      font-size: 0.85rem; padding: 20px;
+    }
+    .history-actions { margin-top: 12px; text-align: right; }
+
+    /* Info Section */
+    .info-section {
+      margin-top: 32px; padding: 28px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: background 0.3s;
+    }
+    .info-section h2 {
+      font-size: 1.2rem; margin-bottom: 14px; color: var(--text);
+    }
+    .info-section p {
+      color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;
+    }
+    .info-section ul { list-style: none; padding: 0; }
+    .info-section li {
+      color: var(--text-muted); font-size: 0.85rem;
+      padding: 5px 0 5px 20px; position: relative;
+    }
+    .info-section li::before {
+      content: '\2192'; position: absolute; left: 0; color: var(--accent-1);
+    }
+
+    .privacy-note {
+      margin-top: 20px; padding: 14px 18px;
+      background: rgba(108,92,231,0.08);
+      border: 1px solid rgba(108,92,231,0.2);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    footer {
+      text-align: center; margin-top: 40px;
+      color: var(--text-muted); font-size: 0.75rem;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 24px; border-radius: 10px;
+      font-size: 0.85rem; font-weight: 600; opacity: 0;
+      transition: all 0.3s ease; pointer-events: none; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 700px) {
+      .container { padding: 20px 14px 40px; }
+      h1 { font-size: 1.5rem; }
+      .main-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .download-actions { flex-direction: column; align-items: stretch; }
+      .download-btns { justify-content: center; }
+      .size-control { justify-content: center; }
+      .info-section { padding: 20px 16px; }
+      .qr-preview-container { min-height: 220px; padding: 16px; }
+      .style-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .ec-buttons { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QRコード作成",
+    "description": "カスタムデザイン対応の無料QRコード作成ツール。URL・テキスト・Wi-Fi・連絡先などのQRコードをロゴ入り・カスタムカラーで生成。PNG・SVG・JPEG・WebP形式でダウンロード。",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0" },
+    "featureList": [
+      "URL/テキスト/Wi-Fi/連絡先QRコード作成",
+      "ドットスタイルカスタマイズ",
+      "ロゴ画像埋め込み",
+      "グラデーションカラー",
+      "PNG/SVG/JPEG/WebPダウンロード"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切替">
+          <span id="themeIcon">&#9790;</span>
+        </button>
+      </div>
+      <h1>QRコード作成</h1>
+      <p class="subtitle">カスタムデザイン対応 無料QRコードジェネレーター &mdash; ロゴ・グラデーション・多形式ダウンロード</p>
+    </header>
+
+    <main>
+      <!-- Type Tabs -->
+      <div class="type-tabs" role="tablist" aria-label="QRコードの種類">
+        <button class="type-tab active" data-type="url" role="tab" aria-selected="true">
+          <span class="type-tab-icon">&#128279;</span>URL
+        </button>
+        <button class="type-tab" data-type="text" role="tab" aria-selected="false">
+          <span class="type-tab-icon">&#128196;</span>テキスト
+        </button>
+        <button class="type-tab" data-type="wifi" role="tab" aria-selected="false">
+          <span class="type-tab-icon">&#128246;</span>Wi-Fi
+        </button>
+        <button class="type-tab" data-type="vcard" role="tab" aria-selected="false">
+          <span class="type-tab-icon">&#128100;</span>連絡先
+        </button>
+        <button class="type-tab" data-type="email" role="tab" aria-selected="false">
+          <span class="type-tab-icon">&#9993;</span>メール
+        </button>
+        <button class="type-tab" data-type="phone" role="tab" aria-selected="false">
+          <span class="type-tab-icon">&#128222;</span>電話
+        </button>
+        <button class="type-tab" data-type="sms" role="tab" aria-selected="false">
+          <span class="type-tab-icon">&#128172;</span>SMS
+        </button>
+      </div>
+
+      <!-- Input Section -->
+      <div class="input-section panel">
+        <div class="panel-title">コンテンツ入力</div>
+
+        <!-- URL -->
+        <div class="input-group active" id="inputUrl">
+          <label for="urlInput">URL</label>
+          <input type="url" id="urlInput" placeholder="https://example.com" aria-label="URL入力">
+        </div>
+
+        <!-- Text -->
+        <div class="input-group" id="inputText">
+          <label for="textInput">テキスト</label>
+          <textarea id="textInput" placeholder="テキストを入力..." rows="3" aria-label="テキスト入力"></textarea>
+        </div>
+
+        <!-- WiFi -->
+        <div class="input-group" id="inputWifi">
+          <label for="wifiSsid">ネットワーク名 (SSID)</label>
+          <input type="text" id="wifiSsid" placeholder="MyNetwork">
+          <label for="wifiPass">パスワード</label>
+          <input type="text" id="wifiPass" placeholder="パスワード">
+          <label for="wifiType">暗号化方式</label>
+          <select id="wifiType">
+            <option value="WPA">WPA/WPA2/WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">暗号化なし</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="wifiHidden"> 非表示ネットワーク
+          </label>
+        </div>
+
+        <!-- vCard -->
+        <div class="input-group" id="inputVcard">
+          <div class="form-row">
+            <div>
+              <label for="vcardLast">姓</label>
+              <input type="text" id="vcardLast" placeholder="山田">
+            </div>
+            <div>
+              <label for="vcardFirst">名</label>
+              <input type="text" id="vcardFirst" placeholder="太郎">
+            </div>
+          </div>
+          <label for="vcardPhone">電話番号</label>
+          <input type="tel" id="vcardPhone" placeholder="090-1234-5678">
+          <label for="vcardEmail">メールアドレス</label>
+          <input type="email" id="vcardEmail" placeholder="example@mail.com">
+          <label for="vcardOrg">会社名</label>
+          <input type="text" id="vcardOrg" placeholder="株式会社サンプル">
+          <label for="vcardTitle">役職</label>
+          <input type="text" id="vcardTitle" placeholder="営業部長">
+          <label for="vcardUrl">ウェブサイト</label>
+          <input type="url" id="vcardUrl" placeholder="https://example.com">
+          <label for="vcardAddr">住所</label>
+          <input type="text" id="vcardAddr" placeholder="東京都渋谷区...">
+        </div>
+
+        <!-- Email -->
+        <div class="input-group" id="inputEmail">
+          <label for="emailTo">宛先メールアドレス</label>
+          <input type="email" id="emailTo" placeholder="example@mail.com">
+          <label for="emailSubject">件名</label>
+          <input type="text" id="emailSubject" placeholder="お問い合わせ">
+          <label for="emailBody">本文</label>
+          <textarea id="emailBody" rows="2" placeholder="メール本文を入力..."></textarea>
+        </div>
+
+        <!-- Phone -->
+        <div class="input-group" id="inputPhone">
+          <label for="phoneNumber">電話番号</label>
+          <input type="tel" id="phoneNumber" placeholder="+81-90-1234-5678">
+        </div>
+
+        <!-- SMS -->
+        <div class="input-group" id="inputSms">
+          <label for="smsNumber">電話番号</label>
+          <input type="tel" id="smsNumber" placeholder="+81-90-1234-5678">
+          <label for="smsBody">メッセージ</label>
+          <textarea id="smsBody" rows="2" placeholder="メッセージを入力..."></textarea>
+        </div>
+
+        <div class="data-info">
+          <span class="data-size" id="dataSize">0 バイト</span>
+          <span class="data-hint">最大約 2,953 バイト (EC: L)</span>
+        </div>
+      </div>
+
+      <!-- Main Grid: Preview + Customize -->
+      <div class="main-grid">
+        <!-- Preview Panel -->
+        <div class="panel qr-preview-wrap">
+          <div class="panel-title">プレビュー</div>
+          <div class="qr-preview-container" id="qrPreview">
+            <div class="qr-placeholder" id="qrPlaceholder">
+              テキストを入力するとQRコードが生成されます
+            </div>
+          </div>
+
+          <div class="label-input-group">
+            <label for="labelText">ラベルテキスト（オプション）</label>
+            <input type="text" id="labelText" placeholder="例: Wi-Fiはこちら" maxlength="30">
+          </div>
+
+          <div class="download-actions">
+            <div class="size-control">
+              <label for="downloadSize">サイズ</label>
+              <select id="downloadSize">
+                <option value="256">256px</option>
+                <option value="512" selected>512px</option>
+                <option value="1024">1024px</option>
+                <option value="2048">2048px</option>
+              </select>
+            </div>
+            <div class="download-btns">
+              <button class="btn btn-primary" id="dlPng" type="button" disabled>PNG</button>
+              <button class="btn" id="dlSvg" type="button" disabled>SVG</button>
+              <button class="btn" id="dlJpeg" type="button" disabled>JPEG</button>
+              <button class="btn" id="dlWebp" type="button" disabled>WebP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customize Panel -->
+        <div class="customize-panel">
+          <!-- Dot Style -->
+          <div class="option-group">
+            <div class="option-header" role="button" aria-expanded="true">
+              <span class="panel-title">ドットスタイル</span>
+              <span class="option-toggle open">&#9654;</span>
+            </div>
+            <div class="option-body">
+              <div class="style-grid" id="dotStyles">
+                <button class="style-btn active" data-dot="square" type="button" title="スクエア">
+                  <svg viewBox="0 0 28 28"><rect x="2" y="2" width="8" height="8" fill="currentColor"/><rect x="12" y="2" width="8" height="8" fill="currentColor"/><rect x="2" y="12" width="8" height="8" fill="currentColor"/><rect x="18" y="18" width="8" height="8" fill="currentColor"/></svg>
+                  <span class="style-btn-label">スクエア</span>
+                </button>
+                <button class="style-btn" data-dot="dots" type="button" title="ドット">
+                  <svg viewBox="0 0 28 28"><circle cx="6" cy="6" r="4" fill="currentColor"/><circle cx="16" cy="6" r="4" fill="currentColor"/><circle cx="6" cy="16" r="4" fill="currentColor"/><circle cx="22" cy="22" r="4" fill="currentColor"/></svg>
+                  <span class="style-btn-label">ドット</span>
+                </button>
+                <button class="style-btn" data-dot="rounded" type="button" title="ラウンド">
+                  <svg viewBox="0 0 28 28"><rect x="2" y="2" width="8" height="8" rx="2" fill="currentColor"/><rect x="12" y="2" width="8" height="8" rx="2" fill="currentColor"/><rect x="2" y="12" width="8" height="8" rx="2" fill="currentColor"/><rect x="18" y="18" width="8" height="8" rx="2" fill="currentColor"/></svg>
+                  <span class="style-btn-label">ラウンド</span>
+                </button>
+                <button class="style-btn" data-dot="classy" type="button" title="クラシー">
+                  <svg viewBox="0 0 28 28"><rect x="2" y="2" width="8" height="8" rx="0" ry="4" fill="currentColor"/><rect x="12" y="2" width="8" height="8" rx="4" ry="0" fill="currentColor"/><rect x="2" y="12" width="8" height="8" rx="0" ry="4" fill="currentColor"/><rect x="18" y="18" width="8" height="8" rx="4" ry="0" fill="currentColor"/></svg>
+                  <span class="style-btn-label">クラシー</span>
+                </button>
+                <button class="style-btn" data-dot="classy-rounded" type="button" title="クラシーラウンド">
+                  <svg viewBox="0 0 28 28"><rect x="2" y="2" width="8" height="8" rx="2" ry="4" fill="currentColor"/><rect x="12" y="2" width="8" height="8" rx="4" ry="2" fill="currentColor"/><rect x="2" y="12" width="8" height="8" rx="2" ry="4" fill="currentColor"/><rect x="18" y="18" width="8" height="8" rx="4" ry="2" fill="currentColor"/></svg>
+                  <span class="style-btn-label">クラシーR</span>
+                </button>
+                <button class="style-btn" data-dot="extra-rounded" type="button" title="エクストラ">
+                  <svg viewBox="0 0 28 28"><rect x="2" y="2" width="8" height="8" rx="4" fill="currentColor"/><rect x="12" y="2" width="8" height="8" rx="4" fill="currentColor"/><rect x="2" y="12" width="8" height="8" rx="4" fill="currentColor"/><rect x="18" y="18" width="8" height="8" rx="4" fill="currentColor"/></svg>
+                  <span class="style-btn-label">エクストラ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corner Style -->
+          <div class="option-group">
+            <div class="option-header" role="button" aria-expanded="false">
+              <span class="panel-title">コーナースタイル</span>
+              <span class="option-toggle">&#9654;</span>
+            </div>
+            <div class="option-body collapsed">
+              <span class="option-label">外側コーナー</span>
+              <div class="style-grid" id="cornerSquareStyles">
+                <button class="style-btn active" data-csq="" type="button" title="デフォルト">
+                  <svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+                  <span class="style-btn-label">デフォルト</span>
+                </button>
+                <button class="style-btn" data-csq="dot" type="button" title="ドット">
+                  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+                  <span class="style-btn-label">ドット</span>
+                </button>
+                <button class="style-btn" data-csq="extra-rounded" type="button" title="ラウンド">
+                  <svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+                  <span class="style-btn-label">ラウンド</span>
+                </button>
+              </div>
+              <span class="option-label">内側コーナー</span>
+              <div class="style-grid" id="cornerDotStyles">
+                <button class="style-btn active" data-cd="" type="button" title="デフォルト">
+                  <svg viewBox="0 0 28 28"><rect x="6" y="6" width="16" height="16" fill="currentColor"/></svg>
+                  <span class="style-btn-label">デフォルト</span>
+                </button>
+                <button class="style-btn" data-cd="dot" type="button" title="ドット">
+                  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="8" fill="currentColor"/></svg>
+                  <span class="style-btn-label">ドット</span>
+                </button>
+                <button class="style-btn" data-cd="square" type="button" title="スクエア">
+                  <svg viewBox="0 0 28 28"><rect x="8" y="8" width="12" height="12" fill="currentColor"/></svg>
+                  <span class="style-btn-label">スクエア</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colors -->
+          <div class="option-group">
+            <div class="option-header" role="button" aria-expanded="true">
+              <span class="panel-title">カラー</span>
+              <span class="option-toggle open">&#9654;</span>
+            </div>
+            <div class="option-body">
+              <div class="color-row">
+                <label>ドットカラー</label>
+                <div class="color-picker-group">
+                  <input type="color" id="dotColor" value="#000000">
+                  <input type="text" class="hex-input" id="dotColorHex" value="#000000" maxlength="7">
+                </div>
+              </div>
+              <div class="color-row">
+                <label>背景カラー</label>
+                <div class="color-picker-group">
+                  <input type="color" id="bgColor" value="#ffffff">
+                  <input type="text" class="hex-input" id="bgColorHex" value="#ffffff" maxlength="7">
+                </div>
+              </div>
+              <label class="checkbox-label">
+                <input type="checkbox" id="bgTransparent"> 背景を透明にする
+              </label>
+              <label class="checkbox-label" style="margin-left:16px;">
+                <input type="checkbox" id="useGradient"> グラデーションを使用
+              </label>
+              <div class="gradient-options hidden" id="gradientOptions">
+                <div class="color-row">
+                  <label>グラデーション色2</label>
+                  <div class="color-picker-group">
+                    <input type="color" id="gradColor2" value="#00cec9">
+                    <input type="text" class="hex-input" id="gradColor2Hex" value="#00cec9" maxlength="7">
+                  </div>
+                </div>
+                <div class="color-row">
+                  <label>種類</label>
+                  <select id="gradType" style="background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-size:0.8rem;font-family:inherit;cursor:pointer;outline:none;">
+                    <option value="linear">リニア（線形）</option>
+                    <option value="radial">ラジアル（放射状）</option>
+                  </select>
+                </div>
+                <div class="color-row">
+                  <label>角度: <span id="gradAngleVal">0</span>度</label>
+                  <input type="range" id="gradAngle" min="0" max="360" value="0" style="flex:1;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logo -->
+          <div class="option-group">
+            <div class="option-header" role="button" aria-expanded="false">
+              <span class="panel-title">ロゴ画像</span>
+              <span class="option-toggle">&#9654;</span>
+            </div>
+            <div class="option-body collapsed">
+              <div class="logo-upload-area" id="logoDropZone">
+                <input type="file" id="logoInput" accept="image/*" hidden>
+                <button class="btn" id="logoBtn" type="button">画像を選択</button>
+                <span class="upload-hint">またはドラッグ＆ドロップ</span>
+              </div>
+              <div class="logo-preview hidden" id="logoPreview">
+                <img id="logoImg" alt="ロゴプレビュー">
+                <span style="flex:1;font-size:0.8rem;color:var(--text-muted);">ロゴ設定済み</span>
+                <button class="btn btn-small" id="logoRemove" type="button">削除</button>
+              </div>
+              <div class="logo-size-control hidden" id="logoSizeControl">
+                <label>ロゴサイズ: <span id="logoSizeVal">30</span>%</label>
+                <input type="range" id="logoSize" min="10" max="40" value="30">
+              </div>
+              <div class="logo-note hidden" id="logoNote">
+                &#9888; ロゴ使用時はエラー訂正レベルが自動的にH（30%）に設定されます
+              </div>
+            </div>
+          </div>
+
+          <!-- Advanced Settings -->
+          <div class="option-group">
+            <div class="option-header" role="button" aria-expanded="false">
+              <span class="panel-title">詳細設定</span>
+              <span class="option-toggle">&#9654;</span>
+            </div>
+            <div class="option-body collapsed">
+              <span class="option-label">エラー訂正レベル</span>
+              <div class="ec-buttons" id="ecLevel">
+                <button class="ec-btn" data-ec="L" type="button" title="7% - 低 (データ容量 最大)">L (7%)</button>
+                <button class="ec-btn active" data-ec="M" type="button" title="15% - 中">M (15%)</button>
+                <button class="ec-btn" data-ec="Q" type="button" title="25% - 高">Q (25%)</button>
+                <button class="ec-btn" data-ec="H" type="button" title="30% - 最高 (ロゴ埋め込み推奨)">H (30%)</button>
+              </div>
+              <p class="option-hint">高い訂正レベルはロゴ埋め込み時に推奨。低いレベルはより多くのデータを格納可能。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="option-group history-section" id="historySection">
+        <div class="option-header" role="button" aria-expanded="false">
+          <span class="panel-title">生成履歴（最大10件）</span>
+          <span class="option-toggle">&#9654;</span>
+        </div>
+        <div class="option-body collapsed">
+          <div class="history-list" id="historyList"></div>
+          <div class="history-empty" id="historyEmpty">まだ履歴がありません</div>
+          <div class="history-actions">
+            <button class="btn btn-small" id="historyClear" type="button">履歴をクリア</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="info-section">
+      <h2>QRコード作成ツールの使い方</h2>
+      <p>URLやテキストを入力するだけでQRコードをリアルタイム生成。デザインを自由にカスタマイズして、高品質な画像でダウンロードできます。すべての処理はブラウザ上で完結し、サーバーへのデータ送信は一切ありません。</p>
+      <ul>
+        <li><strong>多種類対応</strong> &mdash; URL、テキスト、Wi-Fi、連絡先(vCard)、メール、電話、SMSの7種類</li>
+        <li><strong>デザインカスタマイズ</strong> &mdash; 6種類のドットスタイルとコーナースタイルを自由に組み合わせ</li>
+        <li><strong>ロゴ埋め込み</strong> &mdash; お好みのロゴ画像をQRコードの中央に配置</li>
+        <li><strong>カラー・グラデーション</strong> &mdash; ドットと背景の色を自由に設定。リニア・ラジアルグラデーション対応</li>
+        <li><strong>多形式ダウンロード</strong> &mdash; PNG、SVG、JPEG、WebPの4形式で高解像度出力（最大2048px）</li>
+        <li><strong>エラー訂正レベル</strong> &mdash; L/M/Q/Hの4段階で読み取り精度を調整</li>
+        <li><strong>履歴機能</strong> &mdash; 過去に作成したQRコードの設定を自動保存・復元</li>
+      </ul>
+
+      <h2>QRコードの種類</h2>
+      <p>本ツールでは以下の種類のQRコードを作成できます。</p>
+      <ul>
+        <li><strong>URL</strong> &mdash; ウェブサイトのアドレスをQRコードに変換。読み取るだけでサイトを表示</li>
+        <li><strong>テキスト</strong> &mdash; 自由なテキストをQRコードに変換</li>
+        <li><strong>Wi-Fi</strong> &mdash; Wi-Fiネットワーク情報をQRコード化。スマートフォンで読み取るだけで接続</li>
+        <li><strong>連絡先 (vCard)</strong> &mdash; 名前、電話番号、メールなどの連絡先情報をまとめてQRコードに</li>
+        <li><strong>メール</strong> &mdash; 宛先・件名・本文を含むメール作成用QRコード</li>
+        <li><strong>電話</strong> &mdash; 電話番号をQRコードに。読み取るだけで発信</li>
+        <li><strong>SMS</strong> &mdash; 宛先と本文を含むSMS送信用QRコード</li>
+      </ul>
+
+      <div class="privacy-note">
+        &#128274; すべての処理はブラウザ上で完結します。入力データがサーバーに送信されることはありません。安心してご利用ください。
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 QRコード作成 &mdash; 完全無料・登録不要・プライバシー安心</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://unpkg.com/qr-code-styling@1.8.4/lib/qr-code-styling.js"></script>
+  <script>
+    // Elements
+    const $ = id => document.getElementById(id);
+
+    // State
+    const STATE = {
+      type: 'url',
+      data: '',
+      dotType: 'square',
+      cornerSquareType: '',
+      cornerDotType: '',
+      dotColor: '#000000',
+      bgColor: '#ffffff',
+      bgTransparent: false,
+      useGradient: false,
+      gradColor2: '#00cec9',
+      gradType: 'linear',
+      gradAngle: 0,
+      ecLevel: 'M',
+      logoDataUrl: null,
+      logoSize: 0.3,
+      labelText: '',
+      downloadSize: 512,
+    };
+
+    let qrCode = null;
+    let updateTimer = null;
+
+    // Theme
+    function getSystemTheme() {
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      $('themeIcon').innerHTML = theme === 'light' ? '&#9728;' : '&#9790;';
+    }
+    function initTheme() {
+      const saved = localStorage.getItem('qr-theme');
+      applyTheme(saved || getSystemTheme());
+    }
+    $('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('qr-theme', next);
+      applyTheme(next);
+    });
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+      if (!localStorage.getItem('qr-theme')) applyTheme(getSystemTheme());
+    });
+    initTheme();
+
+    // Toast
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    // Type Tabs
+    const typeMap = {
+      url: 'inputUrl', text: 'inputText', wifi: 'inputWifi',
+      vcard: 'inputVcard', email: 'inputEmail', phone: 'inputPhone', sms: 'inputSms'
+    };
+    const typeLabels = {
+      url: 'URL', text: 'テキスト', wifi: 'Wi-Fi',
+      vcard: '連絡先', email: 'メール', phone: '電話', sms: 'SMS'
+    };
+
+    document.querySelectorAll('.type-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.type-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        document.querySelectorAll('.input-group').forEach(g => g.classList.remove('active'));
+        STATE.type = tab.dataset.type;
+        $(typeMap[STATE.type]).classList.add('active');
+        scheduleUpdate();
+      });
+    });
+
+    // Build QR Data
+    function escapeWifi(str) {
+      return str.replace(/([\\;,:"'])/g, '\\$1');
+    }
+
+    function buildData() {
+      switch (STATE.type) {
+        case 'url': return $('urlInput').value.trim();
+        case 'text': return $('textInput').value;
+        case 'wifi': return buildWifiString();
+        case 'vcard': return buildVcardString();
+        case 'email': return buildEmailString();
+        case 'phone': {
+          const num = $('phoneNumber').value.trim();
+          return num ? 'tel:' + num : '';
+        }
+        case 'sms': return buildSmsString();
+        default: return '';
+      }
+    }
+
+    function buildWifiString() {
+      const ssid = $('wifiSsid').value.trim();
+      if (!ssid) return '';
+      const pass = $('wifiPass').value;
+      const type = $('wifiType').value;
+      const hidden = $('wifiHidden').checked ? 'H:true;' : '';
+      return `WIFI:T:${type};S:${escapeWifi(ssid)};P:${escapeWifi(pass)};${hidden};`;
+    }
+
+    function buildVcardString() {
+      const last = $('vcardLast').value.trim();
+      const first = $('vcardFirst').value.trim();
+      if (!last && !first) return '';
+      const lines = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        `N:${last};${first};;;`,
+        `FN:${first} ${last}`.trim(),
+      ];
+      const phone = $('vcardPhone').value.trim();
+      if (phone) lines.push(`TEL:${phone}`);
+      const email = $('vcardEmail').value.trim();
+      if (email) lines.push(`EMAIL:${email}`);
+      const org = $('vcardOrg').value.trim();
+      if (org) lines.push(`ORG:${org}`);
+      const title = $('vcardTitle').value.trim();
+      if (title) lines.push(`TITLE:${title}`);
+      const url = $('vcardUrl').value.trim();
+      if (url) lines.push(`URL:${url}`);
+      const addr = $('vcardAddr').value.trim();
+      if (addr) lines.push(`ADR:;;${addr};;;;`);
+      lines.push('END:VCARD');
+      return lines.join('\n');
+    }
+
+    function buildEmailString() {
+      const to = $('emailTo').value.trim();
+      if (!to) return '';
+      const sub = $('emailSubject').value;
+      const body = $('emailBody').value;
+      let mailto = `mailto:${to}`;
+      const params = [];
+      if (sub) params.push('subject=' + encodeURIComponent(sub));
+      if (body) params.push('body=' + encodeURIComponent(body));
+      if (params.length) mailto += '?' + params.join('&');
+      return mailto;
+    }
+
+    function buildSmsString() {
+      const num = $('smsNumber').value.trim();
+      if (!num) return '';
+      const body = $('smsBody').value;
+      return body ? `smsto:${num}:${body}` : `smsto:${num}`;
+    }
+
+    // Data Size
+    function updateDataSize() {
+      const bytes = new TextEncoder().encode(STATE.data).length;
+      const el = $('dataSize');
+      el.textContent = bytes.toLocaleString() + ' バイト';
+      el.classList.remove('warn', 'over');
+      if (bytes > 2953) el.classList.add('over');
+      else if (bytes > 2000) el.classList.add('warn');
+    }
+
+    // QR Options
+    function getQrOptions(size) {
+      const s = size || 300;
+      const opts = {
+        width: s, height: s,
+        type: 'canvas',
+        data: STATE.data || ' ',
+        margin: 10,
+        qrOptions: {
+          errorCorrectionLevel: STATE.logoDataUrl ? 'H' : STATE.ecLevel,
+        },
+        dotsOptions: {
+          type: STATE.dotType,
+          color: STATE.dotColor,
+        },
+        backgroundOptions: {
+          color: STATE.bgTransparent ? 'transparent' : STATE.bgColor,
+        },
+      };
+
+      if (STATE.useGradient) {
+        opts.dotsOptions.gradient = {
+          type: STATE.gradType,
+          rotation: (STATE.gradAngle * Math.PI) / 180,
+          colorStops: [
+            { offset: 0, color: STATE.dotColor },
+            { offset: 1, color: STATE.gradColor2 },
+          ],
+        };
+      }
+
+      if (STATE.cornerSquareType) {
+        opts.cornersSquareOptions = {
+          type: STATE.cornerSquareType,
+          color: STATE.dotColor,
+        };
+        if (STATE.useGradient) {
+          opts.cornersSquareOptions.gradient = opts.dotsOptions.gradient;
+        }
+      }
+
+      if (STATE.cornerDotType) {
+        opts.cornersDotOptions = {
+          type: STATE.cornerDotType,
+          color: STATE.dotColor,
+        };
+        if (STATE.useGradient) {
+          opts.cornersDotOptions.gradient = opts.dotsOptions.gradient;
+        }
+      }
+
+      if (STATE.logoDataUrl) {
+        opts.image = STATE.logoDataUrl;
+        opts.imageOptions = {
+          hideBackgroundDots: true,
+          imageSize: STATE.logoSize,
+          margin: 4,
+        };
+      }
+
+      return opts;
+    }
+
+    // Update QR
+    function updateQR() {
+      STATE.data = buildData();
+      updateDataSize();
+      const dlBtns = ['dlPng', 'dlSvg', 'dlJpeg', 'dlWebp'];
+
+      if (!STATE.data) {
+        $('qrPlaceholder').style.display = 'block';
+        if (qrCode) {
+          const container = $('qrPreview');
+          const canvas = container.querySelector('canvas');
+          if (canvas) canvas.style.display = 'none';
+        }
+        dlBtns.forEach(id => $(id).disabled = true);
+        return;
+      }
+
+      $('qrPlaceholder').style.display = 'none';
+      dlBtns.forEach(id => $(id).disabled = false);
+
+      const opts = getQrOptions(300);
+      if (!qrCode) {
+        qrCode = new QRCodeStyling(opts);
+        $('qrPreview').innerHTML = '';
+        qrCode.append($('qrPreview'));
+      } else {
+        const canvas = $('qrPreview').querySelector('canvas');
+        if (canvas) canvas.style.display = 'block';
+        qrCode.update(opts);
+      }
+
+      saveToHistory();
+    }
+
+    function scheduleUpdate() {
+      clearTimeout(updateTimer);
+      updateTimer = setTimeout(updateQR, 200);
+    }
+
+    // Input Events
+    document.querySelectorAll('.input-section input, .input-section textarea, .input-section select').forEach(el => {
+      el.addEventListener('input', scheduleUpdate);
+      el.addEventListener('change', scheduleUpdate);
+    });
+
+    // Label text
+    $('labelText').addEventListener('input', e => {
+      STATE.labelText = e.target.value;
+    });
+
+    // Download Size
+    $('downloadSize').addEventListener('change', e => {
+      STATE.downloadSize = parseInt(e.target.value);
+    });
+
+    // Dot Styles
+    document.querySelectorAll('#dotStyles .style-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dotStyles .style-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        STATE.dotType = btn.dataset.dot;
+        scheduleUpdate();
+      });
+    });
+
+    // Corner Square Styles
+    document.querySelectorAll('#cornerSquareStyles .style-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cornerSquareStyles .style-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        STATE.cornerSquareType = btn.dataset.csq;
+        scheduleUpdate();
+      });
+    });
+
+    // Corner Dot Styles
+    document.querySelectorAll('#cornerDotStyles .style-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cornerDotStyles .style-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        STATE.cornerDotType = btn.dataset.cd;
+        scheduleUpdate();
+      });
+    });
+
+    // Color Sync
+    function syncColor(pickerId, hexId) {
+      const picker = $(pickerId);
+      const hex = $(hexId);
+      picker.addEventListener('input', () => {
+        hex.value = picker.value;
+        updateColorState();
+        scheduleUpdate();
+      });
+      hex.addEventListener('input', () => {
+        if (/^#[0-9a-fA-F]{6}$/.test(hex.value)) {
+          picker.value = hex.value;
+          updateColorState();
+          scheduleUpdate();
+        }
+      });
+      hex.addEventListener('blur', () => {
+        if (!/^#[0-9a-fA-F]{6}$/.test(hex.value)) {
+          hex.value = picker.value;
+        }
+      });
+    }
+
+    function updateColorState() {
+      STATE.dotColor = $('dotColor').value;
+      STATE.bgColor = $('bgColor').value;
+      STATE.gradColor2 = $('gradColor2').value;
+    }
+
+    syncColor('dotColor', 'dotColorHex');
+    syncColor('bgColor', 'bgColorHex');
+    syncColor('gradColor2', 'gradColor2Hex');
+
+    // Transparent BG
+    $('bgTransparent').addEventListener('change', e => {
+      STATE.bgTransparent = e.target.checked;
+      scheduleUpdate();
+    });
+
+    // Gradient
+    $('useGradient').addEventListener('change', e => {
+      STATE.useGradient = e.target.checked;
+      $('gradientOptions').classList.toggle('hidden', !e.target.checked);
+      scheduleUpdate();
+    });
+    $('gradType').addEventListener('change', e => {
+      STATE.gradType = e.target.value;
+      scheduleUpdate();
+    });
+    $('gradAngle').addEventListener('input', e => {
+      STATE.gradAngle = parseInt(e.target.value);
+      $('gradAngleVal').textContent = STATE.gradAngle;
+      scheduleUpdate();
+    });
+
+    // EC Level
+    document.querySelectorAll('.ec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ec-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        STATE.ecLevel = btn.dataset.ec;
+        scheduleUpdate();
+      });
+    });
+
+    // Accordion
+    document.querySelectorAll('.option-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const body = header.nextElementSibling;
+        const toggle = header.querySelector('.option-toggle');
+        const isCollapsed = body.classList.contains('collapsed');
+
+        if (isCollapsed) {
+          body.classList.remove('collapsed');
+          body.style.maxHeight = body.scrollHeight + 'px';
+          body.style.opacity = '1';
+          toggle.classList.add('open');
+          header.setAttribute('aria-expanded', 'true');
+          setTimeout(() => { body.style.maxHeight = 'none'; }, 350);
+        } else {
+          body.style.maxHeight = body.scrollHeight + 'px';
+          requestAnimationFrame(() => {
+            body.style.maxHeight = '0';
+            body.style.opacity = '0';
+          });
+          body.classList.add('collapsed');
+          toggle.classList.remove('open');
+          header.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Logo Upload
+    $('logoBtn').addEventListener('click', () => $('logoInput').click());
+
+    function handleLogoFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        STATE.logoDataUrl = e.target.result;
+        $('logoImg').src = STATE.logoDataUrl;
+        $('logoPreview').classList.remove('hidden');
+        $('logoSizeControl').classList.remove('hidden');
+        $('logoNote').classList.remove('hidden');
+        $('logoDropZone').style.display = 'none';
+        scheduleUpdate();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    $('logoInput').addEventListener('change', e => {
+      handleLogoFile(e.target.files[0]);
+    });
+
+    const dropZone = $('logoDropZone');
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('dragover');
+    });
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      handleLogoFile(file);
+    });
+
+    $('logoRemove').addEventListener('click', () => {
+      STATE.logoDataUrl = null;
+      $('logoInput').value = '';
+      $('logoPreview').classList.add('hidden');
+      $('logoSizeControl').classList.add('hidden');
+      $('logoNote').classList.add('hidden');
+      $('logoDropZone').style.display = '';
+      scheduleUpdate();
+    });
+
+    $('logoSize').addEventListener('input', e => {
+      STATE.logoSize = parseInt(e.target.value) / 100;
+      $('logoSizeVal').textContent = e.target.value;
+      scheduleUpdate();
+    });
+
+    // Download
+    async function downloadQR(extension) {
+      if (!STATE.data) return;
+
+      const size = STATE.downloadSize;
+      const dlOpts = getQrOptions(size);
+      const dlQr = new QRCodeStyling(dlOpts);
+
+      // Create temporary container
+      const tempDiv = document.createElement('div');
+      tempDiv.style.position = 'absolute';
+      tempDiv.style.left = '-9999px';
+      document.body.appendChild(tempDiv);
+      dlQr.append(tempDiv);
+
+      // Wait for rendering
+      await new Promise(r => setTimeout(r, 300));
+
+      if (extension === 'svg') {
+        const blob = await dlQr.getRawData('svg');
+        triggerDownload(blob, 'svg');
+        document.body.removeChild(tempDiv);
+        return;
+      }
+
+      const canvas = tempDiv.querySelector('canvas');
+      if (!canvas) {
+        document.body.removeChild(tempDiv);
+        showToast('エラーが発生しました');
+        return;
+      }
+
+      if (STATE.labelText) {
+        const labelHeight = Math.round(size * 0.08);
+        const combined = document.createElement('canvas');
+        combined.width = size;
+        combined.height = size + labelHeight;
+        const ctx = combined.getContext('2d');
+
+        if (!STATE.bgTransparent) {
+          ctx.fillStyle = STATE.bgColor;
+          ctx.fillRect(0, 0, combined.width, combined.height);
+        }
+
+        ctx.drawImage(canvas, 0, 0, size, size);
+        ctx.fillStyle = STATE.dotColor;
+        ctx.font = `bold ${Math.round(size * 0.035)}px Inter, "Noto Sans JP", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(STATE.labelText, size / 2, size + labelHeight / 2);
+
+        combined.toBlob(blob => {
+          triggerDownload(blob, extension);
+          document.body.removeChild(tempDiv);
+        }, `image/${extension}`, extension === 'jpeg' ? 0.92 : undefined);
+      } else {
+        canvas.toBlob(blob => {
+          triggerDownload(blob, extension);
+          document.body.removeChild(tempDiv);
+        }, `image/${extension}`, extension === 'jpeg' ? 0.92 : undefined);
+      }
+    }
+
+    function triggerDownload(blob, extension) {
+      if (!blob) { showToast('エラーが発生しました'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `qrcode.${extension}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ダウンロードしました');
+    }
+
+    $('dlPng').addEventListener('click', () => downloadQR('png'));
+    $('dlSvg').addEventListener('click', () => downloadQR('svg'));
+    $('dlJpeg').addEventListener('click', () => downloadQR('jpeg'));
+    $('dlWebp').addEventListener('click', () => downloadQR('webp'));
+
+    // History
+    const HISTORY_KEY = 'qr-history';
+    const MAX_HISTORY = 10;
+
+    function saveToHistory() {
+      if (!STATE.data) return;
+      const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      const entry = {
+        type: STATE.type,
+        data: STATE.data,
+        dotType: STATE.dotType,
+        dotColor: STATE.dotColor,
+        bgColor: STATE.bgColor,
+        bgTransparent: STATE.bgTransparent,
+        useGradient: STATE.useGradient,
+        gradColor2: STATE.gradColor2,
+        gradType: STATE.gradType,
+        gradAngle: STATE.gradAngle,
+        cornerSquareType: STATE.cornerSquareType,
+        cornerDotType: STATE.cornerDotType,
+        ecLevel: STATE.ecLevel,
+        timestamp: Date.now(),
+      };
+      const existing = history.findIndex(h => h.data === entry.data);
+      if (existing >= 0) history.splice(existing, 1);
+      history.unshift(entry);
+      if (history.length > MAX_HISTORY) history.pop();
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+      renderHistory();
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function formatDate(ts) {
+      const d = new Date(ts);
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    function renderHistory() {
+      const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      const list = $('historyList');
+      const empty = $('historyEmpty');
+
+      if (history.length === 0) {
+        list.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      list.innerHTML = history.map((h, i) => `
+        <div class="history-item">
+          <span class="history-type">${escapeHtml(typeLabels[h.type] || h.type)}</span>
+          <span class="history-preview">${escapeHtml(h.data.substring(0, 60))}</span>
+          <span class="history-date">${formatDate(h.timestamp)}</span>
+          <button class="btn btn-small" onclick="loadHistory(${i})" type="button">読込</button>
+        </div>
+      `).join('');
+    }
+
+    window.loadHistory = function(index) {
+      const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      const h = history[index];
+      if (!h) return;
+
+      // Switch type
+      STATE.type = h.type;
+      document.querySelectorAll('.type-tab').forEach(t => {
+        const isActive = t.dataset.type === h.type;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive);
+      });
+      document.querySelectorAll('.input-group').forEach(g => g.classList.remove('active'));
+      $(typeMap[h.type]).classList.add('active');
+
+      // Restore styling
+      STATE.dotType = h.dotType || 'square';
+      STATE.dotColor = h.dotColor || '#000000';
+      STATE.bgColor = h.bgColor || '#ffffff';
+      STATE.bgTransparent = h.bgTransparent || false;
+      STATE.useGradient = h.useGradient || false;
+      STATE.gradColor2 = h.gradColor2 || '#00cec9';
+      STATE.gradType = h.gradType || 'linear';
+      STATE.gradAngle = h.gradAngle || 0;
+      STATE.cornerSquareType = h.cornerSquareType || '';
+      STATE.cornerDotType = h.cornerDotType || '';
+      STATE.ecLevel = h.ecLevel || 'M';
+
+      // Update UI
+      $('dotColor').value = STATE.dotColor;
+      $('dotColorHex').value = STATE.dotColor;
+      $('bgColor').value = STATE.bgColor;
+      $('bgColorHex').value = STATE.bgColor;
+      $('bgTransparent').checked = STATE.bgTransparent;
+      $('useGradient').checked = STATE.useGradient;
+      $('gradientOptions').classList.toggle('hidden', !STATE.useGradient);
+      $('gradColor2').value = STATE.gradColor2;
+      $('gradColor2Hex').value = STATE.gradColor2;
+      $('gradType').value = STATE.gradType;
+      $('gradAngle').value = STATE.gradAngle;
+      $('gradAngleVal').textContent = STATE.gradAngle;
+
+      // Dot style buttons
+      document.querySelectorAll('#dotStyles .style-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.dot === STATE.dotType);
+      });
+      document.querySelectorAll('#cornerSquareStyles .style-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.csq === STATE.cornerSquareType);
+      });
+      document.querySelectorAll('#cornerDotStyles .style-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cd === STATE.cornerDotType);
+      });
+      document.querySelectorAll('.ec-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.ec === STATE.ecLevel);
+      });
+
+      // Set data back into inputs based on type
+      setInputData(h.type, h.data);
+
+      showToast('履歴から読み込みました');
+      scheduleUpdate();
+    };
+
+    function setInputData(type, data) {
+      switch (type) {
+        case 'url':
+          $('urlInput').value = data;
+          break;
+        case 'text':
+          $('textInput').value = data;
+          break;
+        case 'phone':
+          $('phoneNumber').value = data.replace('tel:', '');
+          break;
+        case 'wifi': {
+          // Parse WIFI:T:WPA;S:ssid;P:pass;H:true;;
+          const m = data.match(/WIFI:T:([^;]*);S:([^;]*);P:([^;]*);(H:true;)?/);
+          if (m) {
+            $('wifiType').value = m[1] || 'WPA';
+            $('wifiSsid').value = (m[2] || '').replace(/\\(.)/g, '$1');
+            $('wifiPass').value = (m[3] || '').replace(/\\(.)/g, '$1');
+            $('wifiHidden').checked = !!m[4];
+          }
+          break;
+        }
+        case 'email': {
+          const em = data.match(/^mailto:([^?]*)(\?(.*))?$/);
+          if (em) {
+            $('emailTo').value = em[1] || '';
+            const params = new URLSearchParams(em[3] || '');
+            $('emailSubject').value = params.get('subject') || '';
+            $('emailBody').value = params.get('body') || '';
+          }
+          break;
+        }
+        case 'sms': {
+          const sm = data.match(/^smsto:([^:]*):?(.*)$/);
+          if (sm) {
+            $('smsNumber').value = sm[1] || '';
+            $('smsBody').value = sm[2] || '';
+          }
+          break;
+        }
+        case 'vcard':
+          // For vCard, just set the raw data as text (simplified)
+          const lines = data.split('\n');
+          lines.forEach(line => {
+            if (line.startsWith('N:')) {
+              const parts = line.substring(2).split(';');
+              $('vcardLast').value = parts[0] || '';
+              $('vcardFirst').value = parts[1] || '';
+            } else if (line.startsWith('TEL:')) {
+              $('vcardPhone').value = line.substring(4);
+            } else if (line.startsWith('EMAIL:')) {
+              $('vcardEmail').value = line.substring(6);
+            } else if (line.startsWith('ORG:')) {
+              $('vcardOrg').value = line.substring(4);
+            } else if (line.startsWith('TITLE:')) {
+              $('vcardTitle').value = line.substring(6);
+            } else if (line.startsWith('URL:')) {
+              $('vcardUrl').value = line.substring(4);
+            } else if (line.startsWith('ADR:')) {
+              $('vcardAddr').value = line.substring(4).replace(/^;;/, '').replace(/;+$/, '');
+            }
+          });
+          break;
+      }
+    }
+
+    $('historyClear').addEventListener('click', () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+      showToast('履歴をクリアしました');
+    });
+
+    // Init
+    renderHistory();
+
+    // Initial open accordion bodies need correct max-height
+    document.querySelectorAll('.option-body:not(.collapsed)').forEach(body => {
+      body.style.maxHeight = 'none';
+      body.style.opacity = '1';
+    });
+
+    // Check for QRCodeStyling availability
+    if (typeof QRCodeStyling === 'undefined') {
+      $('qrPlaceholder').textContent = 'QRコードライブラリの読み込みに失敗しました。ページを再読み込みしてください。';
+    }
+  </script>
+</body>
+</html>
